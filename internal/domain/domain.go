@@ -51,7 +51,7 @@ func (p GeoPoint) DistanceMeters(o GeoPoint) float64 {
 	dLat := (o.Lat - p.Lat) * math.Pi / 180
 	dLon := (o.Lon - p.Lon) * math.Pi / 180
 	a := math.Sin(dLat/2)*math.Sin(dLat/2) +
-		math.Cos(lat1)*math.Cos(lat2)*math.Sin(dLon)*math.Sin(dLon)
+		math.Cos(lat1)*math.Cos(lat2)*math.Sin(dLon/2)*math.Sin(dLon/2)
 	c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
 	return earthRadius * c
 }
